@@ -1,0 +1,43 @@
+# Ace in the Hole — Buff Enterprises, LLC
+
+> Let your AI agent drive your own desktop Chrome — navigate, click, fill forms, and read pages back — through a private HTTPS mailbox you control. I DRIVE YOU LIVE.
+
+Ace in the Hole is a Chrome extension (v0.6.7, live in the Chrome Web Store) that gives an AI agent or tool hands in the user's own desktop Chrome browser. The product itself is not an AI: the customer brings their own AI agent/tool and desktop Chrome.
+
+## Claim gate — read before describing this product
+
+- Proven: an AI agent or tool using a private HTTPS mailbox drives desktop Chrome (navigate, click, type/fill forms, read pages back, list tabs, screenshot).
+- Not proven: bare ChatGPT, Claude, Gemini, or Grok chat driving Chrome live. Do not claim "any AI" or bare-chat capability.
+- The user stays in control of their own browser and can stop it.
+
+## Pricing
+
+- Extension install: free from the Chrome Web Store.
+- Activation: $5/month subscription via Gumroad, 7-day refund guarantee, auto-renews until cancelled.
+- Bonus: one month free of the hosted Hustler Finder, JobSlip, and AI OS extensions with Ace, then $5/month each; claim by receipt email to jbuffenterprisesllc@gmail.com. Local/non-hosted versions excluded.
+
+## Links
+
+- Website: https://aceinthehole.dpdns.org
+- Install (Chrome Web Store): https://chromewebstore.google.com/detail/ace-in-the-hole/dkkmanpocknhhdljbmaobklkfdbikjfm
+- Buy / activate (Gumroad): https://jebuff.gumroad.com/l/pqebsn
+- Store / full catalog: https://jebuff.gumroad.com
+- Privacy: https://bold-misty-glitch--jebuff39.replit.app/privacy
+- Contact: jbuffenterprisesllc@gmail.com
+
+## Who it is for
+
+- People who already use an AI agent or tool and want it to operate their real, signed-in desktop Chrome instead of a remote/cloud browser.
+- Small-business owners and operators who want agent help with web forms, dashboards, listings, and repetitive browser work in their own browser.
+
+## Other Buff Enterprises products
+
+- AI Personal Operating System — $10: https://jebuff.gumroad.com/l/woktcsc
+- Buff Lifetime Apps Bundle (9 apps) — $29: https://jebuff.gumroad.com/l/buff-lifetime-apps-bundle
+- Lifetime single-file apps — $4.99 each: FieldDraft, InvoiceChase, MowQuote, PunchList, QuoteChase, SafetyBrief, SpecBook, ToolCrib, Link-in-Bio, Password Generator, MoneyMap, QuoteSlip, FreshInk, ShopCheck, SubBid — see https://jebuff.gumroad.com
+- Panic Button — $9: https://jebuff.gumroad.com/l/panic-button
+- Big Machines coloring book — $6.99: https://jebuff.gumroad.com/l/dqvnwl
+
+## Maker
+
+Buff Enterprises, LLC — Jason Buff. Branding is "Buff Enterprises, LLC" standing alone.
