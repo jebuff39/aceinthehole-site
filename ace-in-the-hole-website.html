@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Buff Enterprises, LLC — Ace in the Hole & Tools</title>
+<meta name="description" content="Buff Enterprises, LLC hub: Ace in the Hole hero product plus AI OS, Hustler Finder, JobSlip, lifetime apps and bundle. Ace lets a supported AI agent or tool send commands through a private HTTPS mailbox to desktop Chrome and get results back. $5/month, 7-day money-back guarantee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2ee; --surface:#ffffff; --surface2:#e3eae3; --ink:#101613; --muted:#4c5a50;
+  --line:#c9d4c9; --green:#08783a; --green-bright:#19c15e; --lime:#b8f34d;
+  --hero:#07120b; --hero-ink:#f2f7f1; --hero-muted:#a9bda9; --warn:#9a5a00; --warn-bg:#fff4dd;
+  --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b100c;--surface:#131a14;--surface2:#1a231b;--ink:#eef4ee;--muted:#a7b5a8;--line:#2b382c;--green:#2fd06f;--warn:#ffc266;--warn-bg:#2a2110}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--green)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* Hero */
+.hero{background:var(--hero);color:var(--hero-ink);position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border:1px solid rgba(184,243,77,.22);border-radius:50%;pointer-events:none}
+.hero::before{width:640px;height:640px;right:-220px;top:-260px}
+.hero::after{width:420px;height:420px;right:-110px;top:-150px;border-color:rgba(25,193,94,.35)}
+.crosshair{position:absolute;right:118px;top:78px;width:1px;height:1px;pointer-events:none}
+.crosshair::before,.crosshair::after{content:"";position:absolute;background:rgba(184,243,77,.5)}
+.crosshair::before{width:180px;height:1px;left:-90px}
+.crosshair::after{width:1px;height:180px;top:-90px}
+@media(max-width:760px){.crosshair{display:none}.hero::before{width:420px;height:420px;right:-240px}}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;position:relative;z-index:2;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.02em}
+.brand span{color:var(--lime)}
+.topnav{display:flex;gap:6px;flex-wrap:wrap}
+.topnav a{color:var(--hero-muted);text-decoration:none;font-size:.92rem;font-weight:600;padding:10px 12px;min-height:40px;display:inline-flex;align-items:center;border-radius:999px}
+.topnav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;padding:34px 0 64px;position:relative;z-index:2;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;padding-bottom:48px}}
+.version{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(184,243,77,.4);color:var(--lime);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:700}
+.version i{width:8px;height:8px;border-radius:50%;background:var(--green-bright);display:inline-block}
+h1{font-size:clamp(3rem,9vw,6.2rem);line-height:.92;letter-spacing:-.02em;margin:20px 0 8px;font-weight:900;text-transform:uppercase}
+h1 .hole{color:var(--lime)}
+.slogan{font-family:"IBM Plex Mono",monospace;font-size:clamp(1rem,2.6vw,1.35rem);letter-spacing:.34em;color:#fff;margin:0 0 22px}
+.lede{font-size:clamp(1.05rem,2.4vw,1.25rem);color:var(--hero-muted);max-width:34em;margin:0 0 30px}
+.lede strong{color:#fff}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:14px 24px;border-radius:999px;font-weight:800;font-size:1rem;text-decoration:none;border:2px solid transparent;transition:transform .15s ease,background .15s ease;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.btn-lime{background:var(--lime);color:#0a1408}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-green{background:var(--green);color:#fff}
+@media(prefers-color-scheme:dark){.btn-green{color:#06130a}}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+.hero-note{color:var(--hero-muted);font-size:.92rem;margin:16px 0 0}
+
+/* Flow diagram */
+.flow{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:22px;backdrop-filter:blur(4px)}
+.flow h2{font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--hero-muted);margin:0 0 18px;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.node{display:flex;gap:14px;align-items:flex-start;background:rgba(7,18,11,.72);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:15px 16px}
+.node .dot{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:2px solid var(--green-bright);color:var(--lime);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.9rem}
+.node b{display:block;color:#fff}
+.node p{margin:2px 0 0;color:var(--hero-muted);font-size:.92rem}
+.arrow{text-align:center;color:var(--lime);font-size:1.1rem;line-height:1;padding:7px 0}
+.flow .return{border-color:rgba(184,243,77,.45)}
+.flow .return .dot{border-color:var(--lime);background:rgba(184,243,77,.12)}
+
+/* Sections */
+section{padding:64px 0}
+@media(max-width:640px){section{padding:44px 0}}
+h2.sec{font-size:clamp(1.8rem,4.5vw,2.6rem);letter-spacing:-.01em;line-height:1.08;margin:0 0 14px;font-weight:900}
+.sec-sub{color:var(--muted);max-width:44em;margin:0 0 32px;font-size:1.05rem}
+
+/* Claim gate */
+.gate{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.gate{grid-template-columns:1fr}}
+.gate-card{border-radius:var(--radius);padding:26px;border:1px solid var(--line);background:var(--surface)}
+.gate-card.proven{border-top:6px solid var(--green-bright)}
+.gate-card.not{border-top:6px solid #e09a1f;background:var(--warn-bg)}
+.gate-card h3{margin:0 0 12px;font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.mark{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;flex:0 0 auto}
+.proven .mark{background:var(--green-bright);color:#06130a}
+.not .mark{background:#e09a1f;color:#1c1200}
+.gate-card p{margin:0;color:var(--muted)}
+.gate-card p strong{color:var(--ink)}
+.gate-card ul{margin:14px 0 0;padding-left:20px;color:var(--muted)}
+.gate-card li{margin:6px 0}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;cursor:pointer;font-family:inherit;color:var(--ink);min-height:44px;transition:border-color .15s ease}
+.step .num{font-family:"IBM Plex Mono",monospace;color:var(--green);font-weight:600;font-size:.9rem}
+.step b{display:block;margin:8px 0 6px;font-size:1.02rem}
+.step p{margin:0;color:var(--muted);font-size:.93rem}
+.step[aria-pressed="true"]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.step-detail{margin-top:16px;background:var(--hero);color:var(--hero-ink);border-radius:var(--radius);padding:24px 26px;display:flex;gap:18px;align-items:flex-start}
+.step-detail .big-num{font-family:"IBM Plex Mono",monospace;font-size:2rem;color:var(--lime);line-height:1;font-weight:600}
+.step-detail h3{margin:0 0 6px}
+.step-detail p{margin:0;color:var(--hero-muted);max-width:52em}
+
+/* Requirements */
+.req{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.req{grid-template-columns:1fr}}
+.req-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.req-card h3{margin:0 0 8px;font-size:1.08rem}
+.req-card p{margin:0;color:var(--muted)}
+
+/* Pricing + bonus */
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+@media(max-width:820px){.price-grid{grid-template-columns:1fr}}
+.price-card{background:var(--hero);color:var(--hero-ink);border-radius:var(--radius);padding:32px;position:relative;overflow:hidden}
+.price-card::after{content:"";position:absolute;width:320px;height:320px;border:1px solid rgba(184,243,77,.25);border-radius:50%;right:-160px;bottom:-180px}
+.price{font-size:4rem;font-weight:900;line-height:1;margin:10px 0 4px}
+.price small{font-size:1.1rem;color:var(--hero-muted);font-weight:700}
+.price-card ul{list-style:none;margin:22px 0 28px;padding:0;position:relative;z-index:1}
+.price-card li{padding:8px 0 8px 30px;position:relative;color:var(--hero-muted)}
+.price-card li::before{content:"✓";position:absolute;left:2px;color:var(--lime);font-weight:900}
+.price-card li strong{color:#fff}
+.bonus{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+.bonus h3{font-size:1.4rem;margin:0 0 10px}
+.bonus p{color:var(--muted)}
+.bonus-names{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.chip{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.92rem}
+.bonus ol{padding-left:20px;color:var(--muted)}
+.bonus ol li{margin:8px 0}
+.bonus .fine{font-size:.9rem}
+
+/* FAQ */
+.faq{max-width:820px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;padding:18px 20px;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"IBM Plex Mono",monospace;color:var(--green);font-size:1.3rem;flex:0 0 auto}
+details[open] summary::after{content:"–"}
+details .a{padding:0 20px 20px;color:var(--muted);margin:0}
+details .a strong{color:var(--ink)}
+
+/* Support / footer */
+.support{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+.support h2{margin:0 0 8px;font-size:1.6rem}
+.support p{margin:0;color:var(--muted);max-width:38em}
+.support-actions{display:flex;gap:10px;flex-wrap:wrap}
+.copy-msg{font-size:.9rem;color:var(--green);font-weight:700;min-height:1.4em;margin-top:8px}
+footer{padding:36px 0 110px;color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .co{font-weight:800;color:var(--ink)}
+
+/* Sticky mobile CTA */
+.sticky{display:none}
+@media(max-width:720px){
+  .sticky{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-filter:blur(8px);padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sticky .btn{flex:1;padding:12px 10px;font-size:.95rem;min-height:50px}
+}
+
+.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.catalog{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.catalog{grid-template-columns:1fr}}
+.prod{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:8px}
+.prod h3{margin:0;font-size:1.15rem}.prod p{margin:0;color:var(--muted);flex:1}
+.prod .pr{font-weight:900;font-size:1.3rem}.prod .tag{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:800}
+.prod a.btn{align-self:flex-start;padding:10px 18px;min-height:44px}
+.cat-h{margin:38px 0 16px;font-size:1.4rem}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="crosshair" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">BUFF <span>ENTERPRISES, LLC</span></div>
+      <nav class="topnav" aria-label="Page sections">
+        <a href="#products">All products</a><a href="#proof">Proof</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#support">Support</a>
+      </nav>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <span class="version"><i aria-hidden="true"></i> Chrome extension v0.6.7 — live now</span>
+        <h1>Ace in<br>the <span class="hole">Hole</span></h1>
+        <p class="slogan">I DRIVE YOU LIVE</p>
+        <p class="lede">Your supported AI agent or tool sends commands through a <strong>private HTTPS mailbox</strong>. Ace runs them in your <strong>desktop Chrome</strong> — and the results come back.</p>
+        <div class="cta-row">
+          <a class="btn btn-lime" href="https://chromewebstore.google.com/detail/ace-in-the-hole/dkkmanpocknhhdljbmaobklkfdbikjfm" target="_blank" rel="noopener">Install free on Chrome</a>
+          <a class="btn btn-ghost" href="https://jebuff.gumroad.com/l/pqebsn" target="_blank" rel="noopener">Subscribe — $5/month</a>
+        </div>
+        <p class="hero-note">Install is free. Subscription is $5/month with a 7-day money-back guarantee. Desktop Chrome and your own supported AI agent/tool required — Ace is not an AI.</p>
+      </div>
+      <div class="flow" aria-label="How commands travel">
+        <h2>The route</h2>
+        <div class="node"><span class="dot">1</span><div><b>Your AI agent / tool</b><p>The supported agent or tool you already use.</p></div></div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="node"><span class="dot">2</span><div><b>Private HTTPS mailbox</b><p>Commands are delivered through your provisioned mailbox.</p></div></div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="node"><span class="dot">3</span><div><b>Ace in desktop Chrome</b><p>The extension runs the commands in your browser.</p></div></div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="node return"><span class="dot">↩</span><div><b>Results return</b><p>The outcome goes back to your agent/tool.</p></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="proof">
+    <div class="wrap">
+      <h2 class="sec">Straight about what&rsquo;s proven</h2>
+      <p class="sec-sub">No inflated claims. Here is exactly what has been proven, and exactly what has not — read this before you buy.</p>
+      <div class="gate">
+        <article class="gate-card proven">
+          <h3><span class="mark" aria-hidden="true">✓</span> Proven</h3>
+          <p><strong>An AI agent/tool, working through a private HTTPS mailbox, drives desktop Chrome and returns results.</strong> That is the route Ace in the Hole is built on, and that is what your subscription buys.</p>
+        </article>
+        <article class="gate-card not">
+          <h3><span class="mark" aria-hidden="true">!</span> Not proven — not claimed</h3>
+          <p>We do <strong>not</strong> claim that a bare chat window drives your browser. Specifically, none of these is proven or promised:</p>
+          <ul>
+            <li>Bare <strong>ChatGPT</strong> chat driving Chrome</li>
+            <li>Bare <strong>Claude</strong> chat driving Chrome</li>
+            <li>Bare <strong>Gemini</strong> chat driving Chrome</li>
+            <li>Bare <strong>Grok</strong> chat driving Chrome</li>
+          </ul>
+          <p style="margin-top:14px">Live proof for each named AI individually is still owed. If a claim isn&rsquo;t on the proven side, don&rsquo;t buy expecting it.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec">How it works</h2>
+      <p class="sec-sub">Five steps from install to results. Tap any step for the detail.</p>
+      <div class="steps" role="group" aria-label="Setup steps">
+        <button class="step" type="button" aria-pressed="true" data-step="0"><span class="num">STEP 1</span><b>Install free</b><p>Add Ace in the Hole to desktop Chrome from the Chrome Web Store.</p></button>
+        <button class="step" type="button" aria-pressed="false" data-step="1"><span class="num">STEP 2</span><b>Subscribe &amp; activate</b><p>Subscribe on Gumroad and activate with the license key sent to your email.</p></button>
+        <button class="step" type="button" aria-pressed="false" data-step="2"><span class="num">STEP 3</span><b>Mailbox provisioned</b><p>Your private HTTPS mailbox is set up for your agent/tool.</p></button>
+        <button class="step" type="button" aria-pressed="false" data-step="3"><span class="num">STEP 4</span><b>Agent sends commands</b><p>Your supported AI agent/tool sends commands through the mailbox.</p></button>
+        <button class="step" type="button" aria-pressed="false" data-step="4"><span class="num">STEP 5</span><b>Chrome runs, results return</b><p>Ace runs the commands in Chrome and sends the results back.</p></button>
+      </div>
+      <div class="step-detail" aria-live="polite">
+        <span class="big-num" id="detail-num">1</span>
+        <div>
+          <h3 id="detail-title">Install free</h3>
+          <p id="detail-text">Install Ace in the Hole (v0.6.7) from the Chrome Web Store into desktop Chrome. Installing costs nothing — the subscription is what activates the service.</p>
+        </div>
+      </div>
+
+      <div class="req" style="margin-top:36px">
+        <article class="req-card"><h3>Desktop Chrome required</h3><p>Ace runs as a Chrome extension on desktop. It is not a phone app.</p></article>
+        <article class="req-card"><h3>Bring your own AI agent/tool</h3><p>You need your own supported AI agent or tool that can work through the mailbox route.</p></article>
+        <article class="req-card"><h3>Ace is not an AI</h3><p>Ace is the bridge between your agent/tool and your browser. The intelligence is yours; the driving is Ace&rsquo;s.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec">Pricing</h2>
+      <p class="sec-sub">One price. No tiers.</p>
+      <div class="price-grid">
+        <article class="price-card">
+          <div class="mono" style="letter-spacing:.18em;font-size:.82rem;color:var(--lime)">ACE IN THE HOLE</div>
+          <div class="price">$5<small> / month</small></div>
+          <ul>
+            <li><strong>7-day money-back guarantee</strong></li>
+            <li><strong>License key by email</strong> after you subscribe</li>
+            <li>Auto-renews monthly <strong>until you cancel</strong></li>
+            <li>Extension install from the Chrome Web Store is <strong>free</strong></li>
+          </ul>
+          <div class="cta-row" style="position:relative;z-index:1">
+            <a class="btn btn-lime" href="https://jebuff.gumroad.com/l/pqebsn" target="_blank" rel="noopener">Subscribe on Gumroad</a>
+            <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/ace-in-the-hole/dkkmanpocknhhdljbmaobklkfdbikjfm" target="_blank" rel="noopener">Install free first</a>
+          </div>
+        </article>
+        <article class="bonus">
+          <h3>Bonus: one month of hosted extensions, free</h3>
+          <p>Buy Ace in the Hole and get these <strong>hosted</strong> extensions free for one month:</p>
+          <div class="bonus-names">
+            <span class="chip">Hustler Finder</span>
+            <span class="chip">JobSlip</span>
+            <span class="chip">AI OS</span>
+          </div>
+          <p>After the free month, each is $5/month if you keep it. Local / non-hosted versions are excluded from this bonus.</p>
+          <p><strong>To claim:</strong></p>
+          <ol>
+            <li>Subscribe to Ace in the Hole on Gumroad.</li>
+            <li>Email your Gumroad receipt to <a href="mailto:jbuffenterprisesllc@gmail.com?subject=Ace%20in%20the%20Hole%20bonus%20claim">jbuffenterprisesllc@gmail.com</a>.</li>
+          </ol>
+          <p class="fine">That&rsquo;s it — your receipt is your claim.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  
+<section id="products" style="padding-top:0"><div class="wrap">
+<h2 class="sec">Everything Buff Enterprises makes</h2>
+<p class="sec-sub">One hub, all of it. Ace in the Hole is the flagship up top. Below: hosted extensions, the AI Personal Operating System, the lifetime-apps bundle, and every lifetime app. Prices verified on Gumroad Dec 23, 2026; Gumroad checkout is the final price.</p>
+<h3 class="cat-h">Flagship + hosted + featured</h3>
+<div class="catalog"><article class="prod"><span class="tag">Hosted extension · Ace bonus</span><h3>Hustler Finder</h3><p>Search box that goes out and finds flips, free stuff, gigs and grants by town/ZIP. Free one month with Ace, then $5/month. Claim by emailing your Ace receipt.</p><div class="pr">$5/mo after free month</div><a class="btn btn-green" href="mailto:jbuffenterprisesllc@gmail.com?subject=Hustler%20Finder%20claim" target="_blank" rel="noopener">Claim with Ace receipt</a></article><article class="prod"><span class="tag">Hosted extension · Ace bonus</span><h3>JobSlip</h3><p>Grabs a job page title, URL, text and pay, scores fit, saves leads, copies an apply packet, exports CSV. Free one month with Ace, then $5/month.</p><div class="pr">$5/mo after free month</div><a class="btn btn-green" href="mailto:jbuffenterprisesllc@gmail.com?subject=JobSlip%20claim" target="_blank" rel="noopener">Claim with Ace receipt</a></article><article class="prod"><span class="tag">Hosted extension · Ace bonus</span><h3>AI OS (extension)</h3><p>Hosted AI operating-system extension. Free one month with Ace, then $5/month. Local/non-hosted versions excluded from bonus.</p><div class="pr">$5/mo after free month</div><a class="btn btn-green" href="mailto:jbuffenterprisesllc@gmail.com?subject=AI%20OS%20claim" target="_blank" rel="noopener">Claim with Ace receipt</a></article><article class="prod"><span class="tag">AI system · one file</span><h3>AI Personal Operating System</h3><p>One file you paste into ChatGPT, Claude or Gemini, fill in your facts and rules, and your AI works your way. One price, no tiers, 7-day refund.</p><div class="pr">$10 one time</div><a class="btn btn-green" href="https://jebuff.gumroad.com/l/woktcsc" target="_blank" rel="noopener">Get it on Gumroad</a></article><article class="prod"><span class="tag">Bundle</span><h3>Buff Lifetime Apps Bundle</h3><p>All nine Buff web apps in one download: FieldDraft, InvoiceChase, MowQuote, PunchList, QuoteChase, SafetyBrief, SpecBook, ToolCrib, Panic Button. Browser apps, no install.</p><div class="pr">$29 one time</div><a class="btn btn-green" href="https://jebuff.gumroad.com/l/buff-lifetime-apps-bundle" target="_blank" rel="noopener">Get it on Gumroad</a></article><article class="prod"><span class="tag">Coloring book</span><h3>Big Machines!</h3><p>26-page PDF coloring book of big machines.</p><div class="pr">$6.99</div><a class="btn btn-green" href="https://jebuff.gumroad.com/l/dqvnwl" target="_blank" rel="noopener">Get it on Gumroad</a></article></div>
+<h3 class="cat-h">Lifetime apps — one payment, yours</h3>
+<div class="catalog"><article class="prod"><span class="tag">Lifetime app</span><h3>Link-in-Bio</h3><p>One link page for all your links.</p><div class="pr">$4.99</div><a class="btn btn-green" href="https://jebuff.gumroad.com/l/tflva" target="_blank" rel="noopener">Get it on Gumroad</a></article><article class="prod"><span class="tag">Lifetime app</span><h3>Password Generator</h3><p>Generate strong passwords in your browser.</p><div class="pr">$4.99</div><a class="btn btn-green" href="https://jebuff.gumroad.com/l/rvuufj" target="_blank" rel="noopener">Get it on Gumroad</a></article><article class="prod"><span class="tag">Lifetime app</span><h3>MoneyMap</h3><p>Map where your money goes.</p><div class="pr">$4.99</div><a class="btn btn-green" href="https://jebuff.gumroad.com/l/eoxnpj" target="_blank" rel="noopener">Get it on Gumroad</a></article><article class="prod"><span class="tag">Lifetime app</span><h3>QuoteSlip</h3><p>Clean contractor quotes out fast, no spreadsheet fight.</p><div class="pr">$4.99</div><a class="btn btn-green" href="https://jebuff.gumroad.com/l/fzqcbe" target="_blank" rel="noopener">Get it on Gumroad</a></article><article class="prod"><span class="tag">Lifetime app</span><h3>FreshInk</h3><p>Fresh ink / tattoo-shop tool.</p><div class="pr">$4.99</div><a class="btn btn-green" href="https://jebuff.gumroad.com/l/fokyhw" target="_blank" rel="noopener">Get it on Gumroad</a></article><article class="prod"><span class="tag">Lifetime app</span><h3>ShopCheck</h3><p>Shop checklists and checks.</p><div class="pr">$4.99</div><a class="btn btn-green" href="https://jebuff.gumroad.com/l/xleaud" target="_blank" rel="noopener">Get it on Gumroad</a></article><article class="prod"><span class="tag">Lifetime app</span><h3>SubBid</h3><p>Subcontractor bid tool.</p><div class="pr">$4.99</div><a class="btn btn-green" href="https://jebuff.gumroad.com/l/xtpfif" target="_blank" rel="noopener">Get it on Gumroad</a></article><article class="prod"><span class="tag">Lifetime app</span><h3>FieldDraft</h3><p>Field notes and drafts for the jobsite.</p><div class="pr">$4.99</div><a class="btn btn-green" href="https://jebuff.gumroad.com/l/fielddraft" target="_blank" rel="noopener">Get it on Gumroad</a></article><article class="prod"><span class="tag">Lifetime app</span><h3>InvoiceChase</h3><p>Chase invoices without the headache.</p><div class="pr">$4.99</div><a class="btn btn-green" href="https://jebuff.gumroad.com/l/invoicechase" target="_blank" rel="noopener">Get it on Gumroad</a></article><article class="prod"><span class="tag">Lifetime app</span><h3>MowQuote</h3><p>Lawn mowing quotes, fast.</p><div class="pr">$4.99</div><a class="btn btn-green" href="https://jebuff.gumroad.com/l/mowquote" target="_blank" rel="noopener">Get it on Gumroad</a></article><article class="prod"><span class="tag">Lifetime app</span><h3>PunchList</h3><p>Punch lists for finishing jobs right.</p><div class="pr">$4.99</div><a class="btn btn-green" href="https://jebuff.gumroad.com/l/punchlist" target="_blank" rel="noopener">Get it on Gumroad</a></article><article class="prod"><span class="tag">Lifetime app</span><h3>QuoteChase</h3><p>Follow up quotes until they close.</p><div class="pr">$4.99</div><a class="btn btn-green" href="https://jebuff.gumroad.com/l/quotechase" target="_blank" rel="noopener">Get it on Gumroad</a></article><article class="prod"><span class="tag">Lifetime app</span><h3>SafetyBrief</h3><p>Safety briefings for the crew.</p><div class="pr">$4.99</div><a class="btn btn-green" href="https://jebuff.gumroad.com/l/safetybrief" target="_blank" rel="noopener">Get it on Gumroad</a></article><article class="prod"><span class="tag">Lifetime app</span><h3>SpecBook</h3><p>Specs in one book.</p><div class="pr">$4.99</div><a class="btn btn-green" href="https://jebuff.gumroad.com/l/specbook" target="_blank" rel="noopener">Get it on Gumroad</a></article><article class="prod"><span class="tag">Lifetime app</span><h3>ToolCrib</h3><p>Track tools in and out of the crib.</p><div class="pr">$4.99</div><a class="btn btn-green" href="https://jebuff.gumroad.com/l/toolcrib" target="_blank" rel="noopener">Get it on Gumroad</a></article><article class="prod"><span class="tag">Lifetime app</span><h3>Panic Button</h3><p>Big, easy-to-find emergency button web app for phone or computer. No install.</p><div class="pr">$9</div><a class="btn btn-green" href="https://jebuff.gumroad.com/l/panic-button" target="_blank" rel="noopener">Get it on Gumroad</a></article></div>
+<h3 class="cat-h">Chrome extension versions</h3>
+<p class="sec-sub">Extension builds exist for the tools below (plus Hustler Finder and JobSlip above). Hosted Hustler Finder, JobSlip and AI OS come free for one month with Ace; local/non-hosted extensions are not included free. Email support with your receipt to claim or ask about an extension build.</p>
+<div class="bonus-names"><span class="chip">Password Generator</span><span class="chip">Link-in-Bio</span><span class="chip">MoneyMap</span><span class="chip">QuoteSlip</span><span class="chip">FreshInk</span><span class="chip">ShopCheck</span><span class="chip">SubBid</span><span class="chip">ToolCrib</span><span class="chip">SpecBook</span><span class="chip">SafetyBrief</span><span class="chip">QuoteChase</span><span class="chip">PunchList</span><span class="chip">MowQuote</span><span class="chip">InvoiceChase</span><span class="chip">FieldDraft</span><span class="chip">Panic Button</span><span class="chip">AI OS</span></div>
+<p class="sec-sub">Full storefront: <a href="https://jebuff.gumroad.com/" target="_blank" rel="noopener">jebuff.gumroad.com</a></p>
+</div></section>
+<section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec">Questions, answered straight</h2>
+      <p class="sec-sub">If it isn&rsquo;t proven, we say so.</p>
+      <div class="faq">
+        <details>
+          <summary>What exactly does Ace in the Hole do?</summary>
+          <p class="a">It bridges your supported AI agent/tool to your desktop Chrome. The agent/tool sends commands through a <strong>private HTTPS mailbox</strong>, Ace runs them in Chrome, and the <strong>results return</strong> to the agent/tool.</p>
+        </details>
+        <details>
+          <summary>Will bare ChatGPT, Claude, Gemini, or Grok chat drive my browser?</summary>
+          <p class="a"><strong>That is not proven and not claimed.</strong> Live proof for each named AI individually is still owed. Do not buy expecting a bare chat window, by itself, to drive Chrome. What is proven is the agent/tool-through-mailbox route described above.</p>
+        </details>
+        <details>
+          <summary>Is Ace in the Hole an AI?</summary>
+          <p class="a">No. Ace is not an AI and does not include one. You bring your own supported AI agent/tool; Ace is the bridge that lets it drive your desktop Chrome and get results back.</p>
+        </details>
+        <details>
+          <summary>What do I need to use it?</summary>
+          <p class="a"><strong>Desktop Chrome</strong> with the Ace in the Hole extension installed, an active subscription, and your own <strong>supported AI agent/tool</strong>.</p>
+        </details>
+        <details>
+          <summary>How much does it cost, and how do I get my license key?</summary>
+          <p class="a"><strong>$5/month</strong> through Gumroad, with a <strong>7-day money-back guarantee</strong>. Your license key is sent <strong>by email</strong> after you subscribe. The subscription auto-renews monthly until you cancel. Installing the extension itself is free.</p>
+        </details>
+        <details>
+          <summary>How does the hosted-extensions bonus work?</summary>
+          <p class="a">Buy Ace and get the hosted extensions <strong>Hustler Finder, JobSlip, and AI OS free for one month</strong>; after that each is $5/month if you keep it. Local / non-hosted versions are excluded. To claim, email your Gumroad receipt to <a href="mailto:jbuffenterprisesllc@gmail.com?subject=Ace%20in%20the%20Hole%20bonus%20claim">jbuffenterprisesllc@gmail.com</a>.</p>
+        </details>
+        <details>
+          <summary>What version is live?</summary>
+          <p class="a">Version <strong>0.6.7</strong> is live on the Chrome Web Store.</p>
+        </details>
+        <details>
+          <summary>How do I get support?</summary>
+          <p class="a">Email <a href="mailto:jbuffenterprisesllc@gmail.com">jbuffenterprisesllc@gmail.com</a>. The same address handles bonus claims — include your Gumroad receipt for those.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="support" style="padding-top:0">
+    <div class="wrap">
+      <div class="support">
+        <div>
+          <h2>Support &amp; bonus claims</h2>
+          <p>Questions, activation help, or claiming your free month of hosted extensions — one address for all of it. For bonus claims, attach or forward your Gumroad receipt.</p>
+          <div class="copy-msg" id="copy-msg" aria-live="polite"></div>
+        </div>
+        <div class="support-actions">
+          <a class="btn btn-green" href="mailto:jbuffenterprisesllc@gmail.com">Email support</a>
+          <button class="btn btn-outline" type="button" id="copy-email">Copy email address</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%">
+    <span><span class="co">Buff Enterprises, LLC</span> · Ace in the Hole · AI OS · Hustler Finder · JobSlip · Lifetime Apps · I DRIVE YOU LIVE</span>
+    <span><a href="https://chromewebstore.google.com/detail/ace-in-the-hole/dkkmanpocknhhdljbmaobklkfdbikjfm" target="_blank" rel="noopener">Chrome Web Store</a> · <a href="https://jebuff.gumroad.com/l/pqebsn" target="_blank" rel="noopener">Gumroad</a> · <a href="mailto:jbuffenterprisesllc@gmail.com">jbuffenterprisesllc@gmail.com</a></span>
+  </div>
+</footer>
+
+<div class="sticky" aria-label="Quick actions">
+  <a class="btn btn-lime" href="https://chromewebstore.google.com/detail/ace-in-the-hole/dkkmanpocknhhdljbmaobklkfdbikjfm" target="_blank" rel="noopener">Install free</a>
+  <a class="btn btn-ghost" href="https://jebuff.gumroad.com/l/pqebsn" target="_blank" rel="noopener">$5/month</a>
+</div>
+
+<script>
+(function(){
+  var details=[
+    {n:"1",t:"Install free",p:"Install Ace in the Hole (v0.6.7) from the Chrome Web Store into desktop Chrome. Installing costs nothing — the subscription is what activates the service."},
+    {n:"2",t:"Subscribe & activate",p:"Subscribe for $5/month on Gumroad — 7-day money-back guarantee, auto-renews until you cancel. Your license key arrives by email; enter it to activate."},
+    {n:"3",t:"Mailbox provisioned",p:"A private HTTPS mailbox is provisioned for you. That mailbox is the proven route between your supported AI agent/tool and the extension."},
+    {n:"4",t:"Agent sends commands",p:"Your supported AI agent or tool sends commands through the mailbox. Ace itself is not an AI — the intelligence stays with the agent/tool you bring."},
+    {n:"5",t:"Chrome runs, results return",p:"Ace runs the commands in your desktop Chrome and returns the results to your agent/tool, closing the loop."}
+  ];
+  var steps=document.querySelectorAll(".step");
+  var num=document.getElementById("detail-num"),title=document.getElementById("detail-title"),text=document.getElementById("detail-text");
+  steps.forEach(function(btn){
+    btn.addEventListener("click",function(){
+      steps.forEach(function(b){b.setAttribute("aria-pressed","false")});
+      btn.setAttribute("aria-pressed","true");
+      var d=details[Number(btn.getAttribute("data-step"))];
+      num.textContent=d.n;title.textContent=d.t;text.textContent=d.p;
+    });
+  });
+  var copyBtn=document.getElementById("copy-email"),msg=document.getElementById("copy-msg");
+  copyBtn.addEventListener("click",function(){
+    var email="jbuffenterprisesllc@gmail.com";
+    function done(){msg.textContent="Copied: "+email}
+    function fail(){msg.textContent="Email: "+email}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done,fail);
+    }else{
+      var ta=document.createElement("textarea");ta.value=email;document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done()}catch(e){fail()}
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
